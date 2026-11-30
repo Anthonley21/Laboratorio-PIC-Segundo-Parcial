@@ -1,6 +1,8 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Panel from "./components/Panel";
+import RegisterForm from "./components/RegisterForm";
+import AdminQuestionForm from "./components/AdminQuestionForm";
 
 const App = () => (
   <>
@@ -8,7 +10,7 @@ const App = () => (
 
     <main className="app-main">
       <Panel id="register" title="Registro">
-        <p>Aquí irá el formulario de registro.</p>
+        <RegisterForm />
       </Panel>
 
       <Panel id="survey" title="Preguntas">
@@ -16,7 +18,7 @@ const App = () => (
       </Panel>
 
       <Panel id="admin" title="Administración">
-        <p>Aquí irá el formulario para agregar preguntas.</p>
+        <AdminQuestionForm />
       </Panel>
     </main>
 
