@@ -8,7 +8,12 @@ import ChoiceOption from "./components/ChoiceOption";
 import TextAnswer from "./components/TextAnswer";
 import AdminQuestionForm from "./components/AdminQuestionForm";
 
-const App = () => (
+const App = () => {
+  const handleClear = () => {
+    console.log("Se pulsó «Borrar mis respuestas»");
+  };
+
+  return (
   <>
     <Header />
 
@@ -33,6 +38,10 @@ const App = () => (
         <QuestionCard question={questions[2]} number={3} total={questions.length}>
           <TextAnswer questionId={questions[2].id} />
         </QuestionCard>
+
+        <button type="button" onClick={handleClear}>
+          Borrar mis respuestas
+        </button>
       </Panel>
 
       <Panel id="admin" title="Administración">
@@ -42,6 +51,7 @@ const App = () => (
 
     <Footer />
   </>
-);
+  );
+};
 
 export default App;
