@@ -1,3 +1,4 @@
+import { useState } from "react";
 import questions from "./data/questions";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -9,48 +10,62 @@ import TextAnswer from "./components/TextAnswer";
 import AdminQuestionForm from "./components/AdminQuestionForm";
 
 const App = () => {
+  // { idDePregunta: valor }
+  const [answers, setAnswers] = useState({});
+
+  // Dato derivado: se calcula en cada render, no se guarda en otro state.
+  // Un texto vacío no cuenta como respuesta.
+  const answered = Object.values(answers).filter(
+    (value) => value.trim() !== ""
+  ).length;
+
+  const handleAnswer = (questionId, value) => {
+    // El state se reemplaza con un objeto nuevo, nunca se muta.
+    setAnswers((prev) => ({ ...prev, [questionId]: value }));
+  };
+
   const handleClear = () => {
-    console.log("Se pulsó «Borrar mis respuestas»");
+    setAnswers({});
   };
 
   return (
-  <>
-    <Header />
+    <>
+      <Header answered={answered} total={questions.length} />
 
-    <main className="app-main">
-      <Panel id="register" title="Registro">
-        <RegisterForm />
-      </Panel>
+      <main className="app-main">
+        <Panel id="register" title="Registro">
+          <RegisterForm />
+        </Panel>
 
-      <Panel id="survey" title="Preguntas">
-        <QuestionCard question={questions[0]} number={1} total={questions.length}>
-          <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]} />
-          <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]} />
-          <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]} />
-        </QuestionCard>
+        <Panel id="survey" title="Preguntas">
+          <QuestionCard question={questions[0]} number={1} total={questions.length}>
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]} onAnswer={handleAnswer} />
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]} onAnswer={handleAnswer} />
+            <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]} onAnswer={handleAnswer} />
+          </QuestionCard>
 
-        <QuestionCard question={questions[1]} number={2} total={questions.length}>
-          <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]} />
-          <ChoiceOption questionId={questions[1].id} option={questions[1].options[1]} />
-          <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]} />
-        </QuestionCard>
+          <QuestionCard question={questions[1]} number={2} total={questions.length}>
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]} onAnswer={handleAnswer} />
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[1]} onAnswer={handleAnswer} />
+            <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]} onAnswer={handleAnswer} />
+          </QuestionCard>
 
-        <QuestionCard question={questions[2]} number={3} total={questions.length}>
-          <TextAnswer questionId={questions[2].id} />
-        </QuestionCard>
+          <QuestionCard question={questions[2]} number={3} total={questions.length}>
+            <TextAnswer questionId={questions[2].id} onAnswer={handleAnswer} />
+          </QuestionCard>
 
-        <button type="button" onClick={handleClear}>
-          Borrar mis respuestas
-        </button>
-      </Panel>
+          <button type="button" onClick={handleClear} disabled={answered === 0}>
+            Borrar mis respuestas
+          </button>
+        </Panel>
 
-      <Panel id="admin" title="Administración">
-        <AdminQuestionForm />
-      </Panel>
-    </main>
+        <Panel id="admin" title="Administración">
+          <AdminQuestionForm />
+        </Panel>
+      </main>
 
-    <Footer />
-  </>
+      <Footer />
+    </>
   );
 };
 

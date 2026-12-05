@@ -136,3 +136,10 @@ button {
   padding: 0.55rem 1.1rem;
   cursor: pointer;
 }
+
+
+.app-header .app-progress {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: #fff;
+}

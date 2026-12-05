@@ -1,8 +1,8 @@
-const TextAnswer = ({ questionId }) => {
+const TextAnswer = ({ questionId, onAnswer }) => {
   const textareaId = `question-${questionId}-answer`;
 
   const handleChange = (event) => {
-    console.log(`Pregunta ${questionId}: «${event.target.value}»`);
+    onAnswer(questionId, event.target.value);
   };
 
   return (

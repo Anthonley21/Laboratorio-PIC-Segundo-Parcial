@@ -1,9 +1,8 @@
-const ChoiceOption = ({ questionId, option }) => {
+const ChoiceOption = ({ questionId, option, onAnswer }) => {
   const inputId = `question-${questionId}-${option.value}`;
 
-  // El manejador vive dentro del componente porque necesita sus props.
   const handleChange = () => {
-    console.log(`Pregunta ${questionId}: se eligió «${option.label}»`);
+    onAnswer(questionId, option.value);
   };
 
   return (
