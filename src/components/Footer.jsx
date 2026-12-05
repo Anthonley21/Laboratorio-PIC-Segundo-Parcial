@@ -1,6 +1,6 @@
 const Footer = () => (
   <footer className="app-footer">
-    <p>Laboratorio 1 · Componentes, props y children · ESPE</p>
+    <p>Laboratorio 2 · Eventos y estados · ESPE</p>
   </footer>
 );
 

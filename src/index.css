@@ -143,3 +143,8 @@ button {
   font-weight: 600;
   color: #fff;
 }
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
