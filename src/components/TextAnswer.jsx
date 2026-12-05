@@ -1,4 +1,5 @@
-const TextAnswer = ({ questionId, onAnswer }) => {
+// El dato baja (value) y el aviso sube (onAnswer).
+const TextAnswer = ({ questionId, value, onAnswer }) => {
   const textareaId = `question-${questionId}-answer`;
 
   const handleChange = (event) => {
@@ -12,6 +13,7 @@ const TextAnswer = ({ questionId, onAnswer }) => {
         id={textareaId}
         name={`question-${questionId}`}
         rows={4}
+        value={value}
         onChange={handleChange}
       />
     </div>
